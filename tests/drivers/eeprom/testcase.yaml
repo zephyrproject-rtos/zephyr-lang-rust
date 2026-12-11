@@ -1,0 +1,11 @@
+common:
+  filter: CONFIG_RUST_SUPPORTED
+  platform_allow: [qemu_cortex_m3]
+  tags: rust
+tests:
+  test.rust.drivers.eeprom:
+    harness: console
+    harness_config:
+      type: one_line
+      regex:
+        - "All tests passed"

@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: Apache-2.0
+
+/ {
+	aliases {
+		eeprom-0 = &eeprom0;
+	};
+
+	eeprom0: eeprom0 {
+		compatible = "zephyr,sim-eeprom";
+		size = <256>;
+	};
+};

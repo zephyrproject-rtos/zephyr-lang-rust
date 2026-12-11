@@ -116,6 +116,8 @@ fn main() -> anyhow::Result<()> {
         // Flash
         .allowlist_item_if("FLASH_.*", || options.contains("CONFIG_FLASH"))
         .allowlist_function_if("flash_.*", || options.contains("CONFIG_FLASH"))
+        // EEPROM
+        .allowlist_function_if("eeprom_.*", || options.contains("CONFIG_EEPROM"))
         // UART
         .allowlist_item_if("CONFIG_UART_.*", || options.contains("CONFIG_SERIAL"))
         .allowlist_function_if("uart_.*", || options.contains("CONFIG_SERIAL"))
