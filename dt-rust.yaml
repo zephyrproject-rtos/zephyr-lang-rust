@@ -176,6 +176,18 @@
           - !Reg
       device: "crate::device::flash::FlashPartition"
 
+# EEPROM Drivers
+- name: sim-eeprom
+  cfg: CONFIG_EEPROM_SIMULATOR
+  rules:
+    - !Compatible
+      names: ["zephyr,sim-eeprom"]
+      level: 0
+  actions:
+    - !Instance
+      raw: !Myself
+      device: crate::device::eeprom::Eeprom
+
 # To allow more general use, output all of the properties for every node as data.
 - name: raw_properties
   rules: []
